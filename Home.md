@@ -29,6 +29,7 @@
 * [[Drag and drop uploads from another web page]]
 * [[Fixing Safari hanging on very high speed connections (1Gbps)]]
 * Direct upload to [[YouTube]].
+* [Server processing estimation](http://atealxt.github.io/2015/11/03/file-upload-server-progress-estimation.html)
 
 ## Forks
 
