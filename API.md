@@ -111,6 +111,12 @@ $('#fileupload').fileupload('add', {files: filesList});
 ```
 
 The second argument must be an object with an array (or array-like list) of [File](https://developer.mozilla.org/en/DOM/File) or [Blob](https://developer.mozilla.org/en/DOM/Blob) objects as *files* property.  
+To retrieve a files list on modern browsers, you can access the `files` property of the file input field, e.g.:
+
+```js
+var filesList = $('input[type="file"]').prop('files');
+```
+
 Other properties allow you to override options for the file upload, e.g. the upload url:
 
 ```js
