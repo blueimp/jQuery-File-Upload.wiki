@@ -65,6 +65,7 @@
 * [Open Manager](https://github.com/rmorse/Open-Manager), a File/Media Manager implementation.
 * [Fileupload](https://github.com/Gargron/fileupload) library (Composer-installable, framework-independent)
 * [A ProcessWire wrapper class for jQuery File Upload Plugin](https://github.com/kongondo/JqueryFileUpload)
+* [Slim Framework 3 - Implementation](https://github.com/unicod3/slim3-jqueryFileUpload)
 
 ### Python
 * How to use the plugin with [[Google App Engine]].
