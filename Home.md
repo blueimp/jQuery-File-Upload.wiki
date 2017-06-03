@@ -37,6 +37,7 @@
 * [Randomised file names](https://github.com/timwiel/jQuery-File-Upload)
 * [AngularJS Directive](https://github.com/DominicBoettger/jQuery-File-Upload). Added a directive to simplify the use with angular and distribute the uploader as combined JS file.
 * [File upload with cropping support using Croppie](https://github.com/gabn88/jQuery-File-Upload)
+* [File upload with cropping support using Cropper](https://github.com/tkvw/jQuery-File-Upload)
 
 ## Server-side
 
