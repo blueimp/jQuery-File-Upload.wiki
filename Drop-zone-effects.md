@@ -50,25 +50,13 @@ Now you only need to add the following JavaScript code the get [CSS transition](
 $(document).bind('dragover', function (e) {
     var dropZone = $('#dropzone'),
         timeout = window.dropZoneTimeout;
-    if (!timeout) {
-        dropZone.addClass('in');
-    } else {
+    if (timeout) {
         clearTimeout(timeout);
-    }
-    var found = false,
-      	node = e.target;
-    do {
-        if (node === dropZone[0]) {
-       		found = true;
-       		break;
-       	}
-       	node = node.parentNode;
-    } while (node != null);
-    if (found) {
-        dropZone.addClass('hover');
     } else {
-        dropZone.removeClass('hover');
+        dropZone.addClass('in');
     }
+    var hoveredDropZone = $(e.target).closest(dropZone);
+    dropZone.toggleClass('hover', hoveredDropZone.length);
     window.dropZoneTimeout = setTimeout(function () {
         window.dropZoneTimeout = null;
         dropZone.removeClass('in hover');
@@ -80,48 +68,22 @@ $(document).bind('dragover', function (e) {
 Here is a small modification to allow for multiple drop zones
 
 ```js
-$(document).bind('dragover', function (e)
-{
-	var dropZone = $('.dropzone'),
-		foundDropzone,
-		timeout = window.dropZoneTimeout;
-		if (!timeout)
-		{
-			dropZone.addClass('in');
-		}
-		else
-		{
-			clearTimeout(timeout);
-		}
-		var found = false,
-		node = e.target;
-			
-		do{
-
-			if ($(node).hasClass('dropzone'))
-			{
-				found = true;
-				foundDropzone = $(node);
-				break;
-			}
-
-			node = node.parentNode;
-
-		}while (node != null);
-
-		dropZone.removeClass('in hover');
-
-		if (found)
-		{
-			foundDropzone.addClass('hover');
-		}
-
-		window.dropZoneTimeout = setTimeout(function ()
-		{
-			window.dropZoneTimeout = null;
-			dropZone.removeClass('in hover');
-		}, 100);
-	});
+$(document).bind('dragover', function (e) {
+    var dropZones = $('.dropzone'),
+        timeout = window.dropZoneTimeout;
+    if (timeout) {
+        clearTimeout(timeout);
+    } else {
+        dropZones.addClass('in');
+    }
+    var hoveredDropZone = $(e.target).closest(dropZones);
+    dropZones.not(hoveredDropZone).removeClass('hover');
+    hoveredDropZone.addClass('hover');
+    window.dropZoneTimeout = setTimeout(function () {
+        window.dropZoneTimeout = null;
+        dropZones.removeClass('in hover');
+    }, 100);
+});
 ```
 
 **Note:**  
