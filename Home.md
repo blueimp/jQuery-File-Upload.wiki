@@ -58,7 +58,6 @@
     * This version of UploadHandler.php also provides the option to accept [`formData`](https://github.com/blueimp/jQuery-File-Upload/wiki/Options#formdata) of `$_POST['files']` selected via [Dropbox Chooser](https://www.dropbox.com/developers/dropins/chooser/js)
 * [[Zend-framework]] integration (user contribution).
 * [[Latest-jQuery-File-Upload-easy-integration-with-codeigniter]] (user contribution, very easy approach)
-* [[jQuery-File-Upload-6.5-with-CodeIgniter-2.1]] (user contribution)
 * [[jQuery-File-Upload,---Multi-file-upload-with-CodeIgniter]] (user contribution)
 * [[jQuery File Upload 9.5 with CodeIgniter 2.1.4]] (user contribution)
 * [Symfony2 bundle](https://github.com/punkave/symfony2-file-uploader-bundle) (user contribution)
