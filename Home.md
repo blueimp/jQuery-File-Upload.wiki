@@ -127,9 +127,9 @@
 * A fully functional github hosted [ASP.NET example](https://github.com/i-e-b/jQueryFileUpload.Net) (contribution by Iain Ballard), based on ashx handlers. Provides full upload / delete / thumbnail functionality.
 * [.NET File Upload Handler](https://github.com/swhitley/jQuery-File-Upload) implementation by [Shannon Whitley](https://github.com/swhitley)
 * [VB.net VS2010 implementation](https://github.com/superquinho/jQuery-File-Upload-ASPnet)
-* A fully [IHttpHandler based] (https://github.com/YahavGB/jQuery-File-Upload/tree/master/server/asp-net) PHP server-side clone abstract class for uploading files. Class main propose is to upload files (supports high-quality images uploading) (Contributed by Yahav Gindi Bar).
+* A fully [IHttpHandler based](https://github.com/YahavGB/jQuery-File-Upload/tree/master/server/asp-net) PHP server-side clone abstract class for uploading files. Class main propose is to upload files (supports high-quality images uploading) (Contributed by Yahav Gindi Bar).
 * [Backload.](https://github.com/blackcity/Backload) A professional full featured server side file upload controller/handler for ASP.NET MVC4 (ASP.NET Web API and Standard ASP.NET WebForms supported). It has a very rich set of configuration options but also a zero configuration feature. It supports complex storage structures (set client and server side), image resizing, cropping and conversions, content type based subfolders, tracing, events, etc. [Backload demos and examples](https://github.com/blackcity/Backload)
-* [ASP.NET simple upload handler] (https://github.com/sergiyd/jQuery-File-Upload_ASP.NET-Upload-Handler) supports upload, download, delete (just server-side)
+* [ASP.NET simple upload handler](https://github.com/sergiyd/jQuery-File-Upload_ASP.NET-Upload-Handler) supports upload, download, delete (just server-side)
 * [Implementation in ASP.NET MVC](https://github.com/ronnieoverby/blue-imp-upload-aspnet-mvc) contributed by Ronnie Overby
 * [Simple implementation of Blueimp jQuery File Upload Plugin using ASP.NET MVC5](https://github.com/TheKalin/jQuery-File-Upload.MVC5) contributed by Daniel Kalinowski
 
