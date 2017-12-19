@@ -229,5 +229,22 @@ $('button.cancel').click(function (e) {
 });
 ```
 
+## How to provide alternative file names:
+The `name` property of `File` objects is read only, but an alternative name can be provided as `uploadName` property for each individual file:
+
+```js
+$('#fileupload').fileupload({
+    add: function (e, data) {
+        var count = data.files.length;
+        var i;
+        for (i = 0; i < count; i++) {
+            data.files[i].uploadName =
+                Math.floor(Math.random() * 1000) + '_' + data.files[i].name;
+        }
+        data.submit();
+    }
+});
+```
+
 ## How to retrieve extra parameters before submitting files
 See the guide on how to [[Submit files asynchronously]].
