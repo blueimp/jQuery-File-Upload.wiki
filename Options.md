@@ -774,13 +774,13 @@ Disable loading and therefore processing of images.
 The maximum width of resized images.
 
 * Type: *integer*
-* Default: `5000000`
+* Default: `1920`
 
 ### imageMaxHeight
 The maximum height of resized images.
 
 * Type: *integer*
-* Default: `5000000`
+* Default: `1080`
 
 ### imageMinWidth
 The minimum width of resized images.
