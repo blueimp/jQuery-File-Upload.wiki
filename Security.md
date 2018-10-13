@@ -49,9 +49,9 @@ Please note that the **accept_file_types** option isn't meant to prevent attacke
 The PHP implementation stores uploaded files in the pre-defined directory "files". This directory contains an [.htaccess](https://github.com/blueimp/jQuery-File-Upload/blob/master/server/php/files/.htaccess) file with directives for Apache to enforce security restrictions.
 
 **Note:**  
-Since Apache version 2.3.9, .htaccess support is disabled by default and must be explicitly enabled:
+Since Apache version 2.3.9, `.htaccess` support is disabled by default and must be explicitly enabled:
 https://httpd.apache.org/docs/current/mod/core.html#allowoverride
-Without the configuration in the .htaccess file, allowing uploads of all file types makes your site vulnerable to remote code execution attacks.
+Without the configuration in the `.htaccess` file, allowing uploads of all file types makes your site vulnerable to remote code execution attacks.
 
 The [ForceType](http://httpd.apache.org/docs/current/mod/core.html#forcetype) directive "application/octet-stream" enforces Apache to serve all files with an attachment header to force a download dialog. More importantly, it prevents Apache to run any of the uploaded files through an interpreter like PHP, even if the file extension is ".php".
 
