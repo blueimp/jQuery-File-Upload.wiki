@@ -1,6 +1,9 @@
 # Setup instructions
 
 **Note:**  
+Please carefully read the [[Security]] considerations before installing this project on your server.
+
+**Note:**  
 Although the demo implementations contained in this repository include source files from remote servers, it is recommended to download all dependencies and upload them to your own server.  
 This excludes script files hosted on Google's Content Delivery Network, which is a more reliable source than GitHub demo pages.
 
@@ -13,9 +16,6 @@ The provided example implementation works out of the box and only needs one step
 Visit the uploaded directory - you should see the same file upload interface as the demo, allowing you to upload files to your website.
 
 If uploading files doesn't work, make sure that the *php/files* directory permissions allow your server write access.
-
-**Note:**  
-Please keep in mind some [[Security]] considerations when running a file upload handler on your server.
 
 ## Using jQuery File Upload (UI version) with [Google App Engine](http://code.google.com/appengine/)
 
