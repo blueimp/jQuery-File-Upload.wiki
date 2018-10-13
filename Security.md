@@ -42,29 +42,18 @@ The Node.js implementation serves uploaded files with a static file server, whic
 The Node.js implementation also restricts uploaded files by default to image files (GIF, JPEG, PNG).
 
 ### PHP
-The PHP implementation allows to upload all file types by default. Since you probably don't need that functionality, it is recommended to adjust the **accept_file_types** option. If you're running PHP >= 5.3, you can override this option in the upload handler instantiation, else you have to edit the appropriate line in the upload class itself:
+The PHP implementation also restricts uploaded files by default to image files (GIF, JPEG, PNG).
 
-```php
-$upload_handler = new UploadHandler(array(
-    'accept_file_types' => '/\.(gif|jpe?g|png)$/i'
-));
-```
+Please note that the **accept_file_types** option isn't meant to prevent attackers from uploading and executing PHP scripts. This is done with Apache directives (or via Nginx configuration) explained in the following paragraphs.
 
-Please note that the **accept_file_types** option isn't meant to prevent attackers from uploading and executing PHP scripts. This is done with a **.htaccess** directive (or via Nginx configuration) explained in the following paragraphs.
+The PHP implementation stores uploaded files in the pre-defined directory "files". This directory contains an [.htaccess](https://github.com/blueimp/jQuery-File-Upload/blob/master/server/php/files/.htaccess) file with directives for Apache to enforce security restrictions.
 
-The PHP implementation stores uploaded files in the pre-defined directory "files". This directory contains a file **.htaccess** that is absolutely required as it contains directives for Apache to enforce security restrictions:
+**Note:**  
+Since Apache version 2.3.9, .htaccess support is disabled by default and must be explicitly enabled:
+https://httpd.apache.org/docs/current/mod/core.html#allowoverride
+Without the configuration in the .htaccess file, allowing uploads of all file types makes your site vulnerable to remote code execution attacks.
 
-```
-ForceType application/octet-stream
-Header set Content-Disposition attachment
-<FilesMatch "(?i)\.(gif|jpe?g|png)$">
-	ForceType none
-	Header unset Content-Disposition
-</FilesMatch>
-Header set X-Content-Type-Options nosniff
-```
-
-The [ForceType](http://httpd.apache.org/docs/2.4/mod/core.html#forcetype) directive "application/octet-stream" enforces Apache to serve all files with an attachment header to force a download dialog. More importantly, it prevents Apache to run any of the uploaded files through an interpreter like PHP, even if the file extension is ".php".
+The [ForceType](http://httpd.apache.org/docs/current/mod/core.html#forcetype) directive "application/octet-stream" enforces Apache to serve all files with an attachment header to force a download dialog. More importantly, it prevents Apache to run any of the uploaded files through an interpreter like PHP, even if the file extension is ".php".
 
 
 ### Nginx
