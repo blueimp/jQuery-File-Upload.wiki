@@ -23,13 +23,13 @@ Content-Type: application/octet-stream
 Content-Disposition:attachment; filename="script.js"
 ```
 
-Image files are served with their proper mime type headers (e.g. "image/png") and an additional header to [prevent Internet Explorer 8 and higher from sniffing the mime type](http://blogs.msdn.com/b/ie/archive/2008/07/02/ie8-security-part-v-comprehensive-protection.aspx) (as well as [other browsers implementing the nosniff directive](https://github.com/blog/1482-heads-up-nosniff-header-support-coming-to-chrome-and-firefox) and executing JavaScript masked as image files:
+Image files are served with their proper mime type headers (e.g. `image/png`) and an additional header to [prevent Internet Explorer 8 and higher from sniffing the mime type](http://blogs.msdn.com/b/ie/archive/2008/07/02/ie8-security-part-v-comprehensive-protection.aspx) (as well as [other browsers implementing the nosniff directive](https://github.com/blog/1482-heads-up-nosniff-header-support-coming-to-chrome-and-firefox) and executing JavaScript masked as image files:
 
 ```
 X-Content-Type-Options: nosniff
 ```
 
-Please note that all provided implementations allow cross-site file uploads. If you don't need that functionality, you should remove the code parts that set the "Access-Control-Allow" headers.
+Please note that all provided implementations allow cross-site file uploads. If you don't need that functionality, you should remove the code parts that set the `Access-Control-Allow` headers.
 
 Please also note that the provided implementations allow anyone to upload files. The uploaded files are also accessible for anyone to download. It's up to you to incorporate the server-side file upload implementation into your user-authentication system.
 
@@ -46,17 +46,14 @@ The PHP implementation also restricts uploaded files by default to image files (
 
 Please note that the **accept_file_types** option isn't meant to prevent attackers from uploading and executing PHP scripts. This is done with Apache directives (or via Nginx configuration) explained in the following paragraphs.
 
-The PHP implementation stores uploaded files in the pre-defined directory "files". This directory contains an [.htaccess](https://github.com/blueimp/jQuery-File-Upload/blob/master/server/php/files/.htaccess) file with directives for Apache to enforce security restrictions.
+The PHP implementation stores uploaded files in the pre-defined directory `files`. This directory contains an [.htaccess](https://github.com/blueimp/jQuery-File-Upload/blob/master/server/php/files/.htaccess) file with directives for Apache to enforce security restrictions.
 
 **Note:**  
 Since Apache version 2.3.9, [.htaccess](https://httpd.apache.org/docs/current/howto/htaccess.html) support is disabled by default and must be explicitly enabled with the [AllowOverride](https://httpd.apache.org/docs/current/mod/core.html#allowoverride) directive.  
 Without the configuration in the `.htaccess` file, allowing uploads of all file types makes your site vulnerable to remote code execution attacks.
 
-The [ForceType](http://httpd.apache.org/docs/current/mod/core.html#forcetype) directive "application/octet-stream" enforces Apache to serve all files with an attachment header to force a download dialog. More importantly, it prevents Apache to run any of the uploaded files through an interpreter like PHP, even if the file extension is ".php".
-
-
 ### Nginx
-Sample nginx configuration to securely serve uploaded files (adjust "/jQuery-File-Upload/server/php/files" to the path of your upload directory):
+Sample nginx configuration to securely serve uploaded files (adjust `/jQuery-File-Upload/server/php/files` to the path of your upload directory):
 
 ```
 location ^~ /jQuery-File-Upload/server/php/files {
