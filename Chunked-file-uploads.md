@@ -28,7 +28,8 @@ Chunked file uploads trigger the same callbacks as normal file uploads, e.g. the
 Chunked uploads trigger additional callbacks, that can be used to track the events of individual chunked uploads:
 
 ```js
-$('#fileupload').fileupload({maxChunkSize: 100000})
+$('#fileupload').fileupload({maxChunkSize: 100000}) 
+    .on('fileuploadchunkbeforesend', function (e, data) {})
     .on('fileuploadchunksend', function (e, data) {})
     .on('fileuploadchunkdone', function (e, data) {})
     .on('fileuploadchunkfail', function (e, data) {})
