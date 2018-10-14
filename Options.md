@@ -513,8 +513,11 @@ $('#fileupload').on('dragleave', function (e) {
 });
 ```
 
+### chunkbeforesend
+Callback before the start of each chunk upload request, before form data is initialized.
+
 ### chunksend
-Callback for the start of each chunk upload request.  
+Callback for the start of each chunk upload request, after form data is initialized.  
 If this callback returns false, the chunk upload request is aborted.
 
 ### chunkdone
