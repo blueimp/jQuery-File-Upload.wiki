@@ -1,10 +1,10 @@
 # Documentation Overview
 
 ## Basic plugin information
+* **[Security guidelines](https://github.com/blueimp/jQuery-File-Upload/blob/master/SECURITY.md).**
 * [Demo page](https://blueimp.github.com/jQuery-File-Upload/) (and [[Demo implementation]] information).
 * How to [[Setup]] the plugin on your website.
 * How to use only the [[Basic plugin]] (minimal setup guide).
-* **[Security guidelines](https://github.com/blueimp/jQuery-File-Upload/blob/master/SECURITY.md).**
 * **The plugin [[API]].**
 * **List of all available [[Options]] - including events and callback methods.**
 * Explanation of all [[Plugin files]].
