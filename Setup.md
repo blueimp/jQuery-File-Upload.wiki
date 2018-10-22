@@ -1,36 +1,38 @@
 # Setup instructions
 
 **Note:**  
-Please carefully read the [Security guidelines](https://github.com/blueimp/jQuery-File-Upload/blob/master/SECURITY.md) before installing this project on your server.
-
-**Note:**  
 Although the demo implementations contained in this repository include source files from remote servers, it is recommended to download all dependencies and upload them to your own server.  
 This excludes script files hosted on Google's Content Delivery Network, which is a more reliable source than GitHub demo pages.
 
 ## Using jQuery File Upload (UI version) on [PHP](http://www.php.net/) websites
+1. First read the [Security guidelines](https://github.com/blueimp/jQuery-File-Upload/blob/master/SECURITY.md).
 
-The provided example implementation works out of the box and only needs one step for you to add it to your PHP based website:
+2. After making sure that either `.htaccess` support is enabled or the [sample Apache config](https://github.com/blueimp/jQuery-File-Upload/blob/master/SECURITY.md#apache-config) has been installed, continue with the next step.
 
-1. [Download](https://github.com/blueimp/jQuery-File-Upload/releases) the plugin archive, extract it and upload the extracted folder (you may rename it) to your server.
+3. [Download](https://github.com/blueimp/jQuery-File-Upload/releases) the plugin archive, extract it and upload the extracted folder (you may rename it) to your server.
 
-Visit the uploaded directory - you should see the same file upload interface as the demo, allowing you to upload files to your website.
+4. Visit the uploaded directory - you should see the same file upload interface as the demo, allowing you to upload files to your website.
 
-If uploading files doesn't work, make sure that the *php/files* directory permissions allow your server write access.
+5. If uploading files doesn't work, make sure that the *server/php/files* directory permissions allow your server write access.
+
+6. Upload a file named `phpinfo.php` containing `<?php phpinfo();` and make sure that it does not get executed by your Webserver if you access its URL directly.
 
 ## Using jQuery File Upload (UI version) with [Google App Engine](http://code.google.com/appengine/)
 
-1. [Download](https://github.com/blueimp/jQuery-File-Upload/releases) the plugin archive, extract it and deploy the **server/gae-python** or **server/gae-go** folder (depending on which runtime environment you want to use) as your App Engine instance.
-2. Upload the jQuery-File-Upload folder (without the **server** subfolder) to any server, after adjusting the **url** option in [main.js](https://github.com/blueimp/jQuery-File-Upload/blob/master/js/main.js#L22) to the url of your App Engine instance.
+1. First read the [Security guidelines](https://github.com/blueimp/jQuery-File-Upload/blob/master/SECURITY.md).
+2. [Download](https://github.com/blueimp/jQuery-File-Upload/releases) the plugin archive, extract it and deploy the **server/gae-python** or **server/gae-go** folder (depending on which runtime environment you want to use) as your App Engine instance.
+3. Upload the jQuery-File-Upload folder (without the **server** subfolder) to any server, after adjusting the **url** option in [main.js](https://github.com/blueimp/jQuery-File-Upload/blob/master/js/main.js#L22) to the url of your App Engine instance.
 
 Visit the uploaded directory - you should see the same file upload interface as the demo, allowing you to upload files to your App Engine instance.
 
 ## Using jQuery File Upload (UI version) with a custom server-side upload handler
 
-1. Implement a file upload handler on your platform (Ruby, Python, Java, etc.) that handles normal form based file uploads and upload it to your server. See also the Server-side specific tutorials on the [Documentation Homepage](https://github.com/blueimp/jQuery-File-Upload/wiki).
-2. [Download](https://github.com/blueimp/jQuery-File-Upload/releases) and extract the plugin archive.
-3. Edit *main.js* and adjust the **url** option to the URL of your custom file upload handler. Alternatively you can remove the url option and edit *index.html* and adjust the *action* attribute of the HTML form element to the URL of your custom file upload handler. If your upload handler requires another parameter name for the file uploads than **files[]**, you also have to adjust the file input *name* attribute or set the **paramName** option (see [[Options]] documentation).
-4. Upload the jQuery-File-Upload folder to your website.
-5. Extend your custom server-side upload handler to return a [JSON](http://en.wikipedia.org/wiki/JSON) response akin to the following output:
+1. First read the [Security guidelines](https://github.com/blueimp/jQuery-File-Upload/blob/master/SECURITY.md).
+2. Implement a file upload handler on your platform (Ruby, Python, Java, etc.) that handles normal form based file uploads and upload it to your server. See also the Server-side specific tutorials on the [Documentation Homepage](https://github.com/blueimp/jQuery-File-Upload/wiki).
+3. [Download](https://github.com/blueimp/jQuery-File-Upload/releases) and extract the plugin archive.
+4. Edit *main.js* and adjust the **url** option to the URL of your custom file upload handler. Alternatively you can remove the url option and edit *index.html* and adjust the *action* attribute of the HTML form element to the URL of your custom file upload handler. If your upload handler requires another parameter name for the file uploads than **files[]**, you also have to adjust the file input *name* attribute or set the **paramName** option (see [[Options]] documentation).
+5. Upload the jQuery-File-Upload folder to your website.
+6. Extend your custom server-side upload handler to return a [JSON](http://en.wikipedia.org/wiki/JSON) response akin to the following output:
 
 ```js
 {"files": [
