@@ -1,7 +1,7 @@
 # Setup instructions
 
 **Note:**  
-Please carefully read the [[Security]] considerations before installing this project on your server.
+Please carefully read the [Security guidelines](https://github.com/blueimp/jQuery-File-Upload/blob/master/SECURITY.md) before installing this project on your server.
 
 **Note:**  
 Although the demo implementations contained in this repository include source files from remote servers, it is recommended to download all dependencies and upload them to your own server.  
