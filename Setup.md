@@ -19,29 +19,10 @@ If uploading files doesn't work, make sure that the *php/files* directory permis
 
 ## Using jQuery File Upload (UI version) with [Google App Engine](http://code.google.com/appengine/)
 
-1. [Download](https://github.com/blueimp/jQuery-File-Upload/releases) the plugin archive, extract it and upload the **server/gae-python** or **server/gae-go** folder (depending on which runtime environment you want to use) as your App Engine instance, after editing the *app.yaml* inside if the folder and replacing "jquery-file-upload" with your own App ID.
+1. [Download](https://github.com/blueimp/jQuery-File-Upload/releases) the plugin archive, extract it and deploy the **server/gae-python** or **server/gae-go** folder (depending on which runtime environment you want to use) as your App Engine instance.
 2. Upload the jQuery-File-Upload folder (without the **server** subfolder) to any server, after adjusting the **url** option in [main.js](https://github.com/blueimp/jQuery-File-Upload/blob/master/js/main.js#L22) to the url of your App Engine instance.
 
 Visit the uploaded directory - you should see the same file upload interface as the demo, allowing you to upload files to your App Engine instance.
-
-## Using jQuery File Upload (UI version) with [Node.js](http://nodejs.org/)
-
-You can install the sample [Node.js](http://nodejs.org/) upload service on your server via [npm](http://npmjs.org/):
-
-```sh
-npm install blueimp-file-upload-node
-```
-
-You can start the service by running the following command:
-
-```sh
-./node_modules/blueimp-file-upload-node/server.js
-```
-
-Next, [download](https://github.com/blueimp/jQuery-File-Upload/releases) the plugin archive, extract it, and adjust the **url** option in [main.js](https://github.com/blueimp/jQuery-File-Upload/blob/master/js/main.js#L22) to the url of your [Node.js](http://nodejs.org/) service (e.g. "http://localhost:8080").  
-You can then upload the project folder (without the unnecessary **server** subfolder) to any static file server and use it as interface to your [Node.js](http://nodejs.org/) upload service.
-
-Make sure to have imagemagick CLI tools installed on the server running the node upload service.
 
 ## Using jQuery File Upload (UI version) with a custom server-side upload handler
 
