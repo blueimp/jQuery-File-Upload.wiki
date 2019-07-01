@@ -1,0 +1,1 @@
+Please see [Using jQuery File Upload (UI version) with a custom server-side upload handler](https://github.com/blueimp/jQuery-File-Upload/wiki/Setup#using-jquery-file-upload-ui-version-with-a-custom-server-side-upload-handler).
