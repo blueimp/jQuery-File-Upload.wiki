@@ -36,7 +36,16 @@ The following browsers support multiple file selection:
 * Google Chrome on iOS 6.0+
 
 ### Known bugs
-Safari on Windows has [a bug](http://stackoverflow.com/questions/7231054/file-input-size-issue-in-safari-for-multiple-file-selection) and reports a file size of 0 bytes when selecting multiple files. Selecting single files works.
+- Safari on Windows has [a bug](http://stackoverflow.com/questions/7231054/file-input-size-issue-in-safari-for-multiple-file-selection) and reports a file size of 0 bytes when selecting multiple files. Selecting single files works.
+- iOS 9 has a [known bug](https://apple.stackexchange.com/questions/118154)
+  where photos chosen from the Photo Library are all given the name
+  `image.jpeg`, which is problematic when uploading multiple files at a time.
+  Ideally your server should be responsible for deduplicating file uploads
+  ([example](https://github.com/blueimp/jQuery-File-Upload/blob/master/server/php/UploadHandler.php#L490)).
+  If you don't have control, as in the case of direct uploads to S3, you can
+  pass an option `uniqueFilenames: {}` as part of the options object, which
+  tells the uploader to deduplicate filenames. More details
+  [here](https://github.com/blueimp/jQuery-File-Upload/commit/d419f43478aeafe95a794815f80a3016f58eb3b7).
 
 ### Folder selection
 It is possible to select a complete folder structure, though this is currently only supported by Google Chrome.  
