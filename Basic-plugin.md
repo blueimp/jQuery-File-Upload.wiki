@@ -70,6 +70,67 @@ The inner element should have a different background color than the container no
 }
 ```
 
+## How to display individual upload progress with the basic plugin
+[Example on JSFiddle](https://jsfiddle.net/kxom8jr0/)
+
+Included scripts:
+
+- https://blueimp.github.io/jQuery-File-Upload/js/vendor/jquery.ui.widget.js
+- https://blueimp.github.io/jQuery-File-Upload/js/jquery.fileupload.js
+
+HTML:
+```html
+<input
+  id="fileupload"
+  type="file"
+  name="files[]"
+  data-url="//jquery-file-upload.appspot.com/"
+  multiple>
+```
+
+CSS:
+```css
+.file {
+   position: relative;
+   background: linear-gradient(to right, lightblue 50%, transparent 50%);
+   background-size: 200% 100%;
+   background-position: right bottom;
+   transition:all 1s ease;
+}
+ .file.done {
+   background: lightgreen;
+}
+ .file a {
+   display: block;
+   position: relative;
+   padding: 5px;
+   color: black;
+}
+```
+
+JS:
+```js
+$("#fileupload").fileupload({
+  dataType: "json",
+  add: function(e, data) {
+    data.context = $('<p class="file">')
+      .append($('<a target="_blank">').text(data.files[0].name))
+      .appendTo(document.body);
+    data.submit();
+  },
+  progress: function(e, data) {
+    var progress = parseInt((data.loaded / data.total) * 100, 10);
+    data.context.css("background-position-x", 100 - progress + "%");
+  },
+  done: function(e, data) {
+    data.context
+      .addClass("done")
+      .find("a")
+      .prop("href", data.result.files[0].url);
+  }
+});
+```
+
 ## How to tie a file to an element node during the life cycle of an upload
 Often, you will display a file to upload in an element node. This can be done in the **add** callback.  
 To be able to refer to the same element node in other callbacks related to the upload, you can make use of the **context** option (which is actually an option of [jquery.ajax](http://api.jquery.com/jQuery.ajax/)):
