@@ -5,7 +5,6 @@ However, you are not required to use this specific template engine and can repla
 
 ```js
 $('#fileupload').fileupload({
-    filesContainer: $('table.files'),
     uploadTemplateId: null,
     downloadTemplateId: null,
     uploadTemplate: function (o) {
