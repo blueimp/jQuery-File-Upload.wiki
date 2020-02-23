@@ -56,7 +56,7 @@ Set to null or an empty jQuery collection to disable drag & drop support:
 If you want to allow specific drop zones but disable the default browser action for file drops on the document, add the following JavaScript code:
 
 ```js
-$(document).bind('drop dragover', function (e) {
+$(document).on('drop dragover', function (e) {
     e.preventDefault();
 });
 ```
@@ -277,25 +277,25 @@ All callbacks are of type *function* and can also be bound as event listeners, u
 
 ```js
 $('#fileupload')
-    .bind('fileuploadadd', function (e, data) {/* ... */})
-    .bind('fileuploadsubmit', function (e, data) {/* ... */})
-    .bind('fileuploadsend', function (e, data) {/* ... */})
-    .bind('fileuploaddone', function (e, data) {/* ... */})
-    .bind('fileuploadfail', function (e, data) {/* ... */})
-    .bind('fileuploadalways', function (e, data) {/* ... */})
-    .bind('fileuploadprogress', function (e, data) {/* ... */})
-    .bind('fileuploadprogressall', function (e, data) {/* ... */})
-    .bind('fileuploadstart', function (e) {/* ... */})
-    .bind('fileuploadstop', function (e) {/* ... */})
-    .bind('fileuploadchange', function (e, data) {/* ... */})
-    .bind('fileuploadpaste', function (e, data) {/* ... */})
-    .bind('fileuploaddrop', function (e, data) {/* ... */})
-    .bind('fileuploaddragover', function (e) {/* ... */})
-    .bind('fileuploadchunkbeforesend', function (e, data) {/* ... */})
-    .bind('fileuploadchunksend', function (e, data) {/* ... */})
-    .bind('fileuploadchunkdone', function (e, data) {/* ... */})
-    .bind('fileuploadchunkfail', function (e, data) {/* ... */})
-    .bind('fileuploadchunkalways', function (e, data) {/* ... */});
+    .on('fileuploadadd', function (e, data) {/* ... */})
+    .on('fileuploadsubmit', function (e, data) {/* ... */})
+    .on('fileuploadsend', function (e, data) {/* ... */})
+    .on('fileuploaddone', function (e, data) {/* ... */})
+    .on('fileuploadfail', function (e, data) {/* ... */})
+    .on('fileuploadalways', function (e, data) {/* ... */})
+    .on('fileuploadprogress', function (e, data) {/* ... */})
+    .on('fileuploadprogressall', function (e, data) {/* ... */})
+    .on('fileuploadstart', function (e) {/* ... */})
+    .on('fileuploadstop', function (e) {/* ... */})
+    .on('fileuploadchange', function (e, data) {/* ... */})
+    .on('fileuploadpaste', function (e, data) {/* ... */})
+    .on('fileuploaddrop', function (e, data) {/* ... */})
+    .on('fileuploaddragover', function (e) {/* ... */})
+    .on('fileuploadchunkbeforesend', function (e, data) {/* ... */})
+    .on('fileuploadchunksend', function (e, data) {/* ... */})
+    .on('fileuploadchunkdone', function (e, data) {/* ... */})
+    .on('fileuploadchunkfail', function (e, data) {/* ... */})
+    .on('fileuploadchunkalways', function (e, data) {/* ... */});
 ```
 
 **Note:**
@@ -626,12 +626,12 @@ All callbacks are of type *function* and can also be bound as event listeners, u
 
 ```js
 $('#fileupload')
-    .bind('fileuploadprocessstart', function (e) {/* ... */})
-    .bind('fileuploadprocess', function (e, data) {/* ... */})
-    .bind('fileuploadprocessdone', function (e, data) {/* ... */})
-    .bind('fileuploadprocessfail', function (e, data) {/* ... */})
-    .bind('fileuploadprocessalways', function (e, data) {/* ... */})
-    .bind('fileuploadprocessstop', function (e) {/* ... */});
+    .on('fileuploadprocessstart', function (e) {/* ... */})
+    .on('fileuploadprocess', function (e, data) {/* ... */})
+    .on('fileuploadprocessdone', function (e, data) {/* ... */})
+    .on('fileuploadprocessfail', function (e, data) {/* ... */})
+    .on('fileuploadprocessalways', function (e, data) {/* ... */})
+    .on('fileuploadprocessstop', function (e) {/* ... */});
 ```
 
 Note that the data object contains two arrays:
@@ -1049,15 +1049,15 @@ All callbacks are of type function and can also be bound as event listeners, usi
 
 ```js
 $('#fileupload')
-    .bind('fileuploaddestroy', function (e, data) {/* ... */})
-    .bind('fileuploaddestroyed', function (e, data) {/* ... */})
-    .bind('fileuploadadded', function (e, data) {/* ... */})
-    .bind('fileuploadsent', function (e, data) {/* ... */})
-    .bind('fileuploadcompleted', function (e, data) {/* ... */})
-    .bind('fileuploadfailed', function (e, data) {/* ... */})
-    .bind('fileuploadfinished', function (e, data) {/* ... */})
-    .bind('fileuploadstarted', function (e) {/* ... */})
-    .bind('fileuploadstopped', function (e) {/* ... */});
+    .on('fileuploaddestroy', function (e, data) {/* ... */})
+    .on('fileuploaddestroyed', function (e, data) {/* ... */})
+    .on('fileuploadadded', function (e, data) {/* ... */})
+    .on('fileuploadsent', function (e, data) {/* ... */})
+    .on('fileuploadcompleted', function (e, data) {/* ... */})
+    .on('fileuploadfailed', function (e, data) {/* ... */})
+    .on('fileuploadfinished', function (e, data) {/* ... */})
+    .on('fileuploadstarted', function (e) {/* ... */})
+    .on('fileuploadstopped', function (e) {/* ... */});
 ```
 
 ### destroy
@@ -1080,7 +1080,7 @@ function (e, data) {
 
 ```js
 $('#fileupload')
-    .bind('fileuploaddestroy', function (e, data) {/* ... */});
+    .on('fileuploaddestroy', function (e, data) {/* ... */});
 ```
 
 ### destroyed
