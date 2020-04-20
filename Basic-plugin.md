@@ -24,7 +24,7 @@ $(function () {
         dataType: 'json',
         done: function (e, data) {
             $.each(data.result.files, function (index, file) {
-                $('<p/>').text(file.name).appendTo(document.body);
+                $('<p></p>').text(file.name).appendTo(document.body);
             });
         }
     });
@@ -33,6 +33,8 @@ $(function () {
 </body> 
 </html>
 ```
+
+[Sample demo using the basic plugin on JSFiddle](https://fiddle.jshell.net/em7jwgtf/show/).
 
 ### Response and data type
 The example above sets the *dataType* option to **json**, expecting the server to return a JSON response for each uploaded file. However it's also possible to handle HTML content types as response or any other dataType that you can handle in your *done* handler.
@@ -113,8 +115,8 @@ JS:
 $("#fileupload").fileupload({
   dataType: "json",
   add: function(e, data) {
-    data.context = $('<p class="file">')
-      .append($('<a target="_blank">').text(data.files[0].name))
+    data.context = $('<p class="file"></p>')
+      .append($('<a target="_blank"></a>').text(data.files[0].name))
       .appendTo(document.body);
     data.submit();
   },
@@ -140,7 +142,7 @@ $(function () {
     $('#fileupload').fileupload({
         dataType: 'json',
         add: function (e, data) {
-            data.context = $('<p/>').text('Uploading...').appendTo(document.body);
+            data.context = $('<p></p>').text('Uploading...').appendTo(document.body);
             data.submit();
         },
         done: function (e, data) {
@@ -159,10 +161,10 @@ $(function () {
     $('#fileupload').fileupload({
         dataType: 'json',
         add: function (e, data) {
-            data.context = $('<button/>').text('Upload')
+            data.context = $('<button></button>').text('Upload')
                 .appendTo(document.body)
                 .click(function () {
-                    data.context = $('<p/>').text('Uploading...').replaceAll($(this));
+                    data.context = $('<p></p>').text('Uploading...').replaceAll($(this));
                     data.submit();
                 });
         },
