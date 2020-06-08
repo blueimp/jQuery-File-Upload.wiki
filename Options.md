@@ -808,7 +808,7 @@ Define if resized images should be cropped or only scaled.
 Defines the image orientation (1-8) or takes the orientation value from Exif data if set to *true*.
 
 * Type: *integer* or *boolean*
-* Default: `false`
+* Default: `true`
 
 ### imageForceResize
 If set to `true`, forces writing to and saving images from canvas, even if the original image fits the maximum image constraints.
