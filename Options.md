@@ -720,23 +720,47 @@ Disable parsing Exif data.
 * Type: *boolean*
 * Default: `false`
 
-### disableExifThumbnail
-Disable parsing the Exif Thumbnail.
+### disableExifOffsets
+Disables storing Exif tag offsets.
 
 * Type: *boolean*
 * Default: `false`
 
-### disableExifSub
-Disable parsing the Exif Sub IFD (additional Exif info).
+### includeExifTags
+A map of Exif tags to include for parsing (includes all but the excluded tags by default).
+
+* Type: *Object*
+* Default: `undefined`
+
+### excludeExifTags
+A map of Exif tags to exclude from parsing (defaults to exclude Exif MakerNote).
+
+* Type: *Object*
+* Default: `{ 0x8769: { 0x927c: true } }`
+
+### disableIptc
+Disables IPTC parsing.
 
 * Type: *boolean*
 * Default: `false`
 
-### disableExifGps
-Disable parsing Exif Gps data.
+### disableIptcOffsets
+Disables storing IPTC tag offsets.
 
 * Type: *boolean*
 * Default: `false`
+
+### includeIptcTags
+A map of Exif tags to inc A map of IPTC tags to include for parsing (includes all but the excluded tags by default).
+
+* Type: *Object*
+* Default: `undefined`
+
+### excludeIptcTags
+A map of IPTC tags to exclude from parsing (defaults to exclude ObjectPreviewData).
+
+* Type: *Object*
+* Default: `{ 202: true }`
 
 ### disableImageMetaDataLoad
 Disable parsing image meta data (image head and Exif data).
