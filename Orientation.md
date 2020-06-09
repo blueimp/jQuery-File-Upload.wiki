@@ -19,7 +19,10 @@ A list of useful [[Options]] for image orientation:
     ```js
     {
       imageOrientation: true,
-      disableImageResize: true
+      disableImageResize: false,
+      imageMaxWidth: null,
+      imageMaxHeight: null,
+      imageForceResize: true
     }
     ```
 4. To upload images resized on client-side, with their original pixel data orientation and meta data preserved, use the following [options](https://github.com/blueimp/jQuery-File-Upload/wiki/Options):
