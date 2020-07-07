@@ -1075,6 +1075,7 @@ All callbacks are of type function and can also be bound as event listeners, usi
 $('#fileupload')
     .on('fileuploaddestroy', function (e, data) {/* ... */})
     .on('fileuploaddestroyed', function (e, data) {/* ... */})
+    .on('fileuploaddestroyfailed', function (e, data) {/* ... */})
     .on('fileuploadadded', function (e, data) {/* ... */})
     .on('fileuploadsent', function (e, data) {/* ... */})
     .on('fileuploadcompleted', function (e, data) {/* ... */})
@@ -1109,6 +1110,9 @@ $('#fileupload')
 
 ### destroyed
 The **destroyed** callback is the equivalent to the **destroy** callback and is triggered after files have been deleted, the transition effects have completed and the download template has been removed.
+
+### destroyfailed
+The **destroyfailed** callback is the failure case of the **destroy** callback and is triggered when files could not be deleted.
 
 ### added
 The **added** callback is the equivalent to the **add** callback and is triggered after the upload template has been rendered and the transition effects have completed.
