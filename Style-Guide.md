@@ -6,4 +6,15 @@ Most browsers prevent submitting files when the input field didn't receive a dir
 Firefox 4 (and later) is so far the only browser with full support for invoking "click"-Events on a completely hidden (*display: none*) file input field.
 
 ## Bootstrap UI
-The current version of the plugin builds on Twitter's [Bootstrap](http://twitter.github.com/bootstrap/) toolkit for its look&feel.
+The current version of the plugin builds on version 3 of Twitter's [Bootstrap](http://twitter.github.com/bootstrap/) toolkit for its look&feel.
+
+**Please note:**
+If you want to use version 4 (and possibly later), you need to set the following option: 
+
+```js
+$('#fileupload').fileupload({
+  showElementClass: 'show'
+});
+```
+
+See also: https://github.com/blueimp/jQuery-File-Upload/issues/3537
