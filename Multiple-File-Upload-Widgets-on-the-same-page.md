@@ -1,4 +1,4 @@
-In *index.html* duplicate the *form* tag with the *id* "fileupload" and change *id* to *class* like this:
+In HTML code (e.g. *index.html*), duplicate the *form* tag with the *id* "fileupload" and change *id* to *class* like this:
 
 ```html
 <form class="fileupload" action="server/php/" method="POST" enctype="multipart/form-data">
@@ -9,13 +9,7 @@ In *index.html* duplicate the *form* tag with the *id* "fileupload" and change *
 </form>
 ```
 
-In *js/main.js* change
-
-```js
-$('#fileupload').fileupload();
-```
-
-to
+In your client-side setup code (see also [API documentation](https://github.com/blueimp/jQuery-File-Upload/wiki/API)), initialize multiple file uploads the following way:
 
 ```js
 $('.fileupload').each(function () {
@@ -25,7 +19,7 @@ $('.fileupload').each(function () {
 });
 ```
 
-This will give you two complete independent file upload widgets with their own dropZone.
+This will give you two (or more) completely independent file upload widgets with their own dropZone.
 
 **Note:**  
 If you want to allow specific drop zones but disable the default browser action for file drops on the document, add the following JavaScript code:
