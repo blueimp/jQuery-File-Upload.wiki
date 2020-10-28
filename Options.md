@@ -856,7 +856,7 @@ Sets the quality parameter given to the [canvas.toBlob()](https://developer.mozi
 Sets the type parameter given to the [canvas.toBlob()](https://developer.mozilla.org/en/docs/Web/API/HTMLCanvasElement) call when saving resized images.
 
 * Type: *string*
-* Default: *The image type of the original file, e.g. `image/jpg`*
+* Default: *The image type of the original file, e.g. `image/jpeg`*
 
 ### previewMaxWidth
 The maximum width of the preview images.
