@@ -79,6 +79,7 @@
 * [Pyramid demo port](https://github.com/grooverdan/pyramid-jQuery-File-Upload-demo) (user contribution).
 * [collective.upload - Plone integration](https://github.com/collective/collective.upload) (user contribution).
 * [Flask File Uploader](https://github.com/ngoduykhanh/flask-file-uploader) (user contribution).
+* [Django GalleryField](https://github.com/dzhuang/django-gallery-widget )
 
 ### Ruby
 * [S3 Uploader Rails Example](https://github.com/ncri/s3_uploader_example) (user contribution).
