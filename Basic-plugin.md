@@ -34,8 +34,6 @@ $(function () {
 </html>
 ```
 
-[Sample demo using the basic plugin on JSFiddle](https://fiddle.jshell.net/em7jwgtf/show/).
-
 ### Response and data type
 The example above sets the *dataType* option to **json**, expecting the server to return a JSON response for each uploaded file. However it's also possible to handle HTML content types as response or any other dataType that you can handle in your *done* handler.
 
