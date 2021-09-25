@@ -1005,7 +1005,7 @@ By default, unlimited file uploads are allowed.
 * Example: `10`
 
 **Note**:  
-The **maxNumberOfFiles** option depends on the getNumberOfFiles option, which is defined by the UI and AngularJS implementations.
+The **maxNumberOfFiles** option depends on the getNumberOfFiles option.
 
 ### disableValidation
 Disables file validation.
